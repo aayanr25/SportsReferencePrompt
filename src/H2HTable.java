@@ -8,8 +8,11 @@ import java.util.*;
 import java.io.*;
 
 /**
+ * This class reads in data from a json file and uses Jackson to map the win-loss to a matrix.
+ * Each team's wins against each other are stored in the table that gets built.
  *
- *
+ * @author Aayan Ramamurthy
+ * @version December 23 2025
  */
 
 public class H2HTable {
