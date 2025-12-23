@@ -7,6 +7,11 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.io.*;
 
+/**
+ *
+ *
+ */
+
 public class H2HTable {
 
     public static class Record {
@@ -20,15 +25,6 @@ public class H2HTable {
         }
     }
 
-    /**
-     * Builds and returns a head-to-head matrix table.
-     *
-     * Table shape:
-     * - Row 0 is header: ["Tm", team1, team2, ...]
-     * - Each subsequent row starts with the row team abbreviation
-     * - Each cell is the row team's wins (W) vs the column team
-     * - Diagonal is "--"
-     */
     public static List<List<String>> buildTable(Map<String, Map<String, Record>> data) {
         List<String> teams = new ArrayList<>(data.keySet());
         Collections.sort(teams);
@@ -59,9 +55,6 @@ public class H2HTable {
         return table;
     }
 
-    /**
-     * Reads the JSON from disk and returns the built matrix.
-     */
     public static List<List<String>> buildMatrixFromJsonFile(String jsonPath) throws IOException {
         Path path = resolveExistingPath(jsonPath);
 
